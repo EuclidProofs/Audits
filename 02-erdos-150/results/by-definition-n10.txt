@@ -1,0 +1,10 @@
+n=10 graphs=1278121  by definition: c=36  g=18
+n=10 graphs=1407467  by definition: c=35  g=18
+n=10 graphs=1272984  by definition: c=30  g=16
+n=10 graphs=1027343  by definition: c=34  g=16
+n=10 graphs=1256895  by definition: c=39  g=18
+n=10 graphs=927530  by definition: c=32  g=18
+n=10 graphs=1019612  by definition: c=34  g=16
+n=10 graphs=979368  by definition: c=35  g=17
+n=10 graphs=1268540  by definition: c=31  g=17
+n=10 graphs=1567308  by definition: c=33  g=18

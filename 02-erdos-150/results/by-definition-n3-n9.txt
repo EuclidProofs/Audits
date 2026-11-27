@@ -1,0 +1,7 @@
+n=3 graphs=4  by definition: c=1  g=1
+n=4 graphs=11  by definition: c=2  g=2
+n=5 graphs=34  by definition: c=5  g=3
+n=6 graphs=156  by definition: c=9  g=4
+n=7 graphs=1044  by definition: c=14  g=6
+n=8 graphs=12346  by definition: c=20  g=9
+n=9 graphs=274668  by definition: c=28  g=12

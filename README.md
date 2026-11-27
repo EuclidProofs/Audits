@@ -17,6 +17,7 @@ Every result is labelled by how it was checked, and nothing is rounded up:
 | # | Subject | Result |
 | --- | --- | --- |
 | [01](01-erdos-216/) | Three Lean 4 proofs of Erdős problem 216 (Horton's theorem, 1983) | All three hold up. A: read, rebuilt. B and C: read, recomputed, rebuilt. |
+| [02](02-erdos-150/) | Erdős problem 150 (minimal cuts in graphs): exact small values | c(n) for n ≤ 9 by exhaustive search, with three programs in agreement: recomputed. |
 
 EUCLID verifies quantitative and automated trading strategies:
 [github.com/EuclidProofs/Euclid-Main](https://github.com/EuclidProofs/Euclid-Main).

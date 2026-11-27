@@ -1,0 +1,7 @@
+n=3 graphs=4 c=1 ties=3 cgraph=B? sep=1 sepgraph=B? g=1 ggraph=B? u=0 v=1
+n=4 graphs=11 c=2 ties=2 cgraph=CU sep=2 sepgraph=CE g=2 ggraph=CU u=1 v=2
+n=5 graphs=34 c=5 ties=1 cgraph=DUW sep=5 sepgraph=DUW g=3 ggraph=DEg u=1 v=2
+n=6 graphs=156 c=9 ties=1 cgraph=EEh_ sep=9 sepgraph=EEh_ g=4 ggraph=ECp_ u=2 v=3
+n=7 graphs=1044 c=14 ties=1 cgraph=FCp`_ sep=14 sepgraph=FCp`_ g=6 ggraph=FCp`_ u=0 v=2
+n=8 graphs=12346 c=20 ties=1 cgraph=G?qa`_ sep=20 sepgraph=G?qa`_ g=9 ggraph=G?qa`_ u=0 v=3
+n=9 graphs=274668 c=28 ties=1 cgraph=H?qbCoq sep=28 sepgraph=H?qbCoq g=12 ggraph=H?`F@_[ u=6 v=8

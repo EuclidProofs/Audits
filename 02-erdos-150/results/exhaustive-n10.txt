@@ -1,0 +1,10 @@
+n=10 graphs=1278121 c=36 ties=1 cgraph=I?qa``eeO sep=36 sepgraph=I?qa``eeO g=18 ggraph=I?`D@`W`_ u=6 v=8
+n=10 graphs=1407467 c=35 ties=1 cgraph=I?BDA_gE? sep=35 sepgraph=I?BDA_gE? g=18 ggraph=I?BDA_wr? u=5 v=8
+n=10 graphs=1272984 c=30 ties=3 cgraph=I?`ef?wLG sep=31 sepgraph=I?B@dPW`_ g=16 ggraph=I?B@dIWUG u=4 v=7
+n=10 graphs=1027343 c=34 ties=1 cgraph=I?`F?zQJO sep=35 sepgraph=I?`F?zQJO g=16 ggraph=I?`FE_{oo u=8 v=9
+n=10 graphs=1256895 c=39 ties=1 cgraph=I?bB@`SIO sep=39 sepgraph=I?bB@`SIO g=18 ggraph=I?bB@aWQ_ u=6 v=8
+n=10 graphs=927530 c=32 ties=3 cgraph=I?b@baeUO sep=32 sepgraph=I?b@baeUO g=18 ggraph=I?b@dHQEg u=0 v=3
+n=10 graphs=1019612 c=34 ties=1 cgraph=ICQ`e_kY_ sep=34 sepgraph=ICQ`e_kY_ g=16 ggraph=I?`DUOsdG u=3 v=4
+n=10 graphs=979368 c=35 ties=1 cgraph=I?bFB_wF? sep=35 sepgraph=I?bFB_wF? g=17 ggraph=I?BDIppb_ u=0 v=3
+n=10 graphs=1268540 c=31 ties=1 cgraph=I?`ciphh_ sep=32 sepgraph=I?`ciphh_ g=17 ggraph=I?`@E_kco u=3 v=8
+n=10 graphs=1567308 c=33 ties=1 cgraph=ICQebQYUO sep=33 sepgraph=ICQebQYUO g=18 ggraph=I?AB?rOJ? u=8 v=9
