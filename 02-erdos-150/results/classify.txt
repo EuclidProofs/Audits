@@ -1,0 +1,8 @@
+classification holds for all 215 graphs P(k; a) with 4 <= n <= 16
+DUW 5 5 edges 5
+EEh_ 6 9 edges 6
+FCp`_ 7 14 edges 7
+G?qa`_ 8 20 edges 8
+H?qbCoq 9 28 edges 12
+I?bB@`SIO 10 39 edges 13
+J?b@dHQEki? 11 55 edges 19

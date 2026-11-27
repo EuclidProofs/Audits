@@ -6,6 +6,8 @@
 \usepackage[margin=1.15in]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{booktabs}
+\usepackage{textcomp}
+\usepackage{upquote}
 \usepackage{tikz}
 \usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black]{hyperref}
 
@@ -24,7 +26,7 @@
 \title[Minimal vertex cuts: small values and a lower bound]{Exact small values and a lower bound\\ for the number of minimal vertex cuts}
 \author{EUCLID Team}
 \address{EUCLID, \url{https://github.com/EuclidProofs}}
-\date{27 November 2026. Version 2.}
+\date{27 November 2026. Version 3.}
 \subjclass[2020]{05C35, 05C40, 05C30}
 \keywords{minimal vertex cut, minimal separator, extremal graph theory, Erd\H{o}s problem 150}
 
@@ -35,8 +37,9 @@ Let $c(n)$ be the maximum number of inclusion-minimal vertex cuts of a graph on 
 Erd\H{o}s and Ne\v{s}et\v{r}il asked for the growth of $c(n)$, and Erd\H{o}s suggested that perhaps
 $c(3m+2)=3^m$. By exhaustive search we determine $c(n)$ for all $n\le 11$, namely
 $c(3),\dots,c(11)=1,2,5,9,14,20,28,39,55$, and we show that for $5\le n\le 11$ the extremal
-graph is unique and consists of two cliques on $k$ vertices joined by $k$ disjoint paths. Counting
-the minimal cuts of these graphs gives a lower bound for every $n$; in particular
+graph is unique and consists of two cliques on $k$ vertices joined by $k$ disjoint paths. We
+determine the minimal cuts of these graphs exactly, which gives a lower bound for $c(n)$ for every
+$n$; in particular
 $c(3m+2)\ge 2\cdot 3^m+m-2$ for all $m\ge 1$, asymptotically twice the number of minimal cuts of the
 graph behind the suggested value.
 \end{abstract}
@@ -81,15 +84,15 @@ of Definition~\ref{def:prism}, respectively.
 The graphs $P(k;a_1,\dots,a_k)$ are prisms over a $k$-clique with subdivided rungs; cycles are the
 case $k=2$. Such graphs are known as examples with many minimal separators: the prism over a $k$-clique
 with unsubdivided rungs has $2^k-2$ of them \cite{CPPT}, and subdivided versions appear in
-\cite{CTTV}. Theorem~\ref{thm:lower} below extends the count $2^k-2$ to subdivided rungs. Counting their minimal cuts gives a bound valid for all $n$.
+\cite{CTTV}. Theorem~\ref{thm:lower} below extends the count $2^k-2$ to subdivided rungs. Their minimal cuts can be described completely, which gives a bound valid for all $n$.
 
 \begin{theorem}\label{thm:lower}
 Let $k\ge 2$ and $a_1,\dots,a_k\ge 0$. The graph $P(k;a_1,\dots,a_k)$, which has
-$n=2k+\sum_i a_i$ vertices, has at least
+$n=2k+\sum_i a_i$ vertices, has exactly
 \[
 \prod_{i=1}^{k}(a_i+2)\;-\;2\;+\;\sum_{i=1}^{k}\binom{a_i+1}{2}
 \]
-minimal cuts.
+minimal cuts. For each of them, $G-S$ has exactly two components.
 \end{theorem}
 
 \begin{corollary}\label{cor:bounds}
@@ -108,7 +111,7 @@ asymptotically twice as large; for $m=2$ Seymour's graph is the $8$-cycle, which
 In general the bounds are asymptotically twice (for $n\equiv 1,2 \bmod 3$) or $9/4$ times (for $n\equiv 0 \bmod 3$) what
 internally disjoint paths between two vertices give.
 
-The bound of Theorem~\ref{thm:lower}, maximised over $k$ and the $a_i$, equals $c(n)$ for every
+The count of Theorem~\ref{thm:lower}, maximised over $k$ and the $a_i$, equals $c(n)$ for every
 $5\le n\le 11$. The leading terms $3^k$, $4\cdot 3^{k-1}$ and $2\cdot 3^k$ in
 Corollary~\ref{cor:bounds} are the Moon--Moser numbers \cite{MoMo65}, the maximum number of
 maximal cliques of a graph on $3k$, $3k+1$ and $3k+2$ vertices.
@@ -158,7 +161,7 @@ components of $G-S$. Thus every minimal cut is a minimal separator, and a minima
 is a minimal cut exactly when $G-S$ has no component that fails to be full. In particular
 $c(n)\le\sep(n)$.
 
-\section{Subdivided prisms and the lower bound}
+\section{Subdivided prisms}
 
 \begin{definition}\label{def:prism}
 Let $k\ge 2$ and $a_1,\dots,a_k\ge 0$. The graph $P(k;a_1,\dots,a_k)$ consists of two disjoint
@@ -206,8 +209,9 @@ minimal cuts; the cycles $C_9$, $C_{10}$, $C_{11}$ have $27$, $35$ and $44$.}
 \end{figure}
 
 \begin{proof}[Proof of Theorem~\ref{thm:lower}]
-Write $G=P(k;a_1,\dots,a_k)$. By Lemma~\ref{lem:full} it is enough to exhibit sets $S$ such that
-$G-S$ has exactly two components, both full.
+Write $G=P(k;a_1,\dots,a_k)$. We first exhibit two kinds of sets $S$ for which $G-S$ has exactly
+two components, both full; these are minimal cuts by Lemma~\ref{lem:full}. We then show that there
+are no other minimal cuts.
 
 \emph{Transversals.} Choose one vertex $t_i$ on each path $Q_i$, endpoints allowed, such that
 not all $t_i$ lie in $L$ and not all lie in $R$, and let $S=\{t_1,\dots,t_k\}$. Removing $t_i$
@@ -229,8 +233,31 @@ neighbour outside $I$. A path with $a_i$ internal vertices contains $\binom{a_i+
 and different runs give different sets $S$.
 
 A transversal meets every path in exactly one vertex, while a set coming from a run meets one
-path in two vertices and no other path. Since $k\ge 2$, the two kinds are disjoint, and the total
-is as claimed.
+path in two vertices and no other path. Since $k\ge 2$, the two kinds are disjoint, and together they
+number $\prod_i(a_i+2)-2+\sum_i\binom{a_i+1}{2}$.
+
+\emph{There are no others.} Let $S$ be a minimal cut of $G$. By Lemma~\ref{lem:full}, $G-S$ has at
+least two components and every vertex of $S$ has a neighbour in each of them. An internal vertex
+of a path has only two neighbours. The neighbours of $\ell_i$ are its neighbour on $Q_i$ and the
+other vertices of $L$; those of the latter that are not in $S$ are pairwise adjacent and so lie in
+a single component. The same holds for $r_i$. Hence the neighbours of a vertex of $S$ meet at most
+two components. As $G$ is connected, $S$ is non-empty, and we conclude that $G-S$ has exactly two
+components. Moreover, for every $s\in S$, no vertex adjacent to $s$ on its path belongs to $S$:
+the neighbours of $s$ must meet both components, which for an internal vertex requires both of its
+neighbours, and for $\ell_i$ or $r_i$ requires its neighbour on $Q_i$, to lie outside $S$.
+
+Suppose that some path $Q_i$ contains two vertices of $S$, and choose two of them, $x$ and $y$, with
+no vertex of $S$ between them on $Q_i$. They are not adjacent, so the set $I$ of vertices of $Q_i$
+strictly between them is non-empty. It consists of internal vertices, is connected, is disjoint
+from $S$, and its only neighbours outside $I$ are $x$ and $y$. So $I$ is a component of $G-S$. Every
+vertex of $S$ has a neighbour in $I$, hence $S=\{x,y\}$, and $S$ is the set obtained from the run $I$.
+
+Suppose now that every path contains at most one vertex of $S$. Then every vertex of $Q_i$ outside
+$S$ is joined, along $Q_i$ and avoiding $S$, to an end of $Q_i$ that is not in $S$. If some path $Q_j$ contained no
+vertex of $S$, then $\ell_j$ and $r_j$ would lie in one component $A$, every $\ell_i\notin S$ and every
+$r_i\notin S$ would lie in $A$ as well, since $L$ and $R$ are cliques, and so $A$ would be all of
+$G-S$, which is impossible. Hence $S$ consists of exactly one vertex from each path. Finally
+$S\ne L$ and $S\ne R$, because $G-L$ and $G-R$ are connected. So $S$ is a transversal.
 \end{proof}
 
 \begin{proof}[Proof of Corollary~\ref{cor:bounds}]
@@ -252,10 +279,11 @@ $2\le m\le 6$. For $m=2$ this is the $8$-cycle with $20$ minimal cuts.
 \end{remark}
 
 \begin{remark}
-For all $120$ graphs $P(k;a_1,\dots,a_k)$ with $5\le n\le 14$ vertices, and for the three series of
-Corollary~\ref{cor:bounds} up to $n=22$, direct enumeration shows that the bound of
-Theorem~\ref{thm:lower} is the exact number of minimal cuts. We have not tried to prove this in
-general. Table~\ref{tab:bounds} lists the resulting lower bounds for $12\le n\le 17$.
+As a check on Theorem~\ref{thm:lower}, the formula was compared with direct enumeration for all
+$120$ graphs $P(k;a_1,\dots,a_k)$ with $5\le n\le 14$ vertices and for the three series of
+Corollary~\ref{cor:bounds} up to $n=22$, and the description of the minimal cuts given in the proof
+was confirmed set by set for every graph of the family with at most $16$ vertices.
+Table~\ref{tab:bounds} lists the resulting lower bounds for $c(n)$, $12\le n\le 17$.
 \end{remark}
 
 \begin{table}[ht]
@@ -332,24 +360,24 @@ the maximum.
 
 \begin{table}[ht]
 \centering
-\begin{tabular}{@{}rrrrrl@{}}
+\begin{tabular}{@{}rrrrrll@{}}
 \toprule
-$n$ & $c(n)$ & $\sep(n)$ & $\binom n2-n$ & $g(n-2)$ & extremal graph for $c(n)$\\
+$n$ & $c(n)$ & $\sep(n)$ & $\binom n2-n$ & $g(n-2)$ & extremal graph for $c(n)$ & graph6\\
 \midrule
-3 & 1 & 1 & 0 & 1 & not unique\\
-4 & 2 & 2 & 2 & 2 & not unique\\
-5 & 5 & 5 & 5 & 3 & $C_5=P(2;0,1)$\\
-6 & 9 & 9 & 9 & 4 & $C_6=P(2;0,2)$\\
-7 & 14 & 14 & 14 & 6 & $C_7=P(2;0,3)$\\
-8 & 20 & 20 & 20 & 9 & $C_8=P(2;0,4)$\\
-9 & 28 & 28 & 27 & 12 & $P(3;1,1,1)$\\
-10 & 39 & 39 & 35 & 18 & $P(3;1,1,2)$\\
-11 & 55 & 55 & 44 & 27 & $P(4;0,1,1,1)$\\
+3 & 1 & 1 & 0 & 1 & not unique & \\
+4 & 2 & 2 & 2 & 2 & not unique & \\
+5 & 5 & 5 & 5 & 3 & $C_5=P(2;0,1)$ & \verb|DUW|\\
+6 & 9 & 9 & 9 & 4 & $C_6=P(2;0,2)$ & \verb|EEh_|\\
+7 & 14 & 14 & 14 & 6 & $C_7=P(2;0,3)$ & \verb|FCp`_|\\
+8 & 20 & 20 & 20 & 9 & $C_8=P(2;0,4)$ & \verb|G?qa`_|\\
+9 & 28 & 28 & 27 & 12 & $P(3;1,1,1)$ & \verb|H?qbCoq|\\
+10 & 39 & 39 & 35 & 18 & $P(3;1,1,2)$ & \verb|I?bB@`SIO|\\
+11 & 55 & 55 & 44 & 27 & $P(4;0,1,1,1)$ & \verb|J?b@dHQEki?|\\
 \bottomrule
 \end{tabular}
 \medskip
 \caption{Results of the exhaustive search. The column $\binom n2-n=n(n-3)/2$ is the number of
-minimal cuts of the cycle $C_n$.}
+minimal cuts of the cycle $C_n$. The last column gives the extremal graph in graph6 format.}
 \label{tab:values}
 \end{table}
 
@@ -375,7 +403,7 @@ Is $\sep(n)=c(n)$ for all $n$?
 \end{question}
 
 \begin{question}
-For which $n\ge 12$ is $c(n)$ equal to the maximum of the bound of Theorem~\ref{thm:lower} over all
+For which $n\ge 12$ is $c(n)$ equal to the maximum of the count of Theorem~\ref{thm:lower} over all
 $k$ and $a_1,\dots,a_k$ with $2k+\sum_i a_i=n$? If $\alpha>3^{1/3}$, equality must fail for large
 $n$, and it would be interesting to know the first $n$ at which it does.
 \end{question}

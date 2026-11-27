@@ -62,10 +62,10 @@ cycle. For every n from 5 to 11 exactly one graph attains c(n), and it is one of
 So the cycle stops being best at n = 9, two triangles joined by three paths take over, and at
 n = 11 they give way to two 4-cliques joined by four paths.
 
-### 3. A lower bound for every n
+### 3. An exact count for the family, and a lower bound for every n
 
 **Claim.** For k ≥ 2 and a_1, …, a_k ≥ 0, the graph P(k; a_1, …, a_k) on n = 2k + a_1 + … + a_k
-vertices has at least
+vertices has exactly
 
     (a_1 + 2)(a_2 + 2)…(a_k + 2) − 2 + Σ a_i (a_i + 1) / 2
 
@@ -88,7 +88,24 @@ t_i = R_i is symmetric. There are (a_1 + 2)…(a_k + 2) − 2 such sets.
 vertices next to the run on that path. Then G − S has the components I and everything else,
 which stays connected through the other paths, and both vertices of S have a neighbour in each.
 A path with a internal vertices has a(a + 1)/2 runs. These sets have two vertices on one path,
-so they differ from the first kind and from each other. ∎
+so they differ from the first kind and from each other.
+
+*There are no others.* Let S be a minimal cut. Every vertex of S has a neighbour in every
+component of G − S. An internal vertex has two neighbours. The neighbours of L_i are its
+neighbour on path i and the rest of L, and what remains of L is a clique, so it sits in one
+component; the same for R_i. So the neighbours of a vertex of S meet at most two components:
+G − S has exactly two components, and no two vertices of S are next to each other on a path.
+If some path holds two vertices of S, take two with no vertex of S between them. The stretch
+between them is non-empty, connected and has no other neighbours, so it is a whole component;
+every vertex of S must touch it, so S is just those two vertices, a set of the second kind.
+Otherwise each path holds at most one vertex of S. If a path held none, its two ends would be
+in one component, and so would every remaining vertex of L and R and everything hanging off
+them, leaving no second component. So S has exactly one vertex on each path, and it is not all
+of L or all of R because removing L or R leaves a connected graph. That is a set of the first
+kind. ∎
+
+`classify.py` checks this description set by set on every graph of the family with at most
+16 vertices.
 
 **Consequences.** Taking all a_i equal to 1, with one path changed to length 0 or 2 as needed:
 
@@ -115,11 +132,10 @@ Pilipczuk, Pilipczuk and Thomassé, arXiv:1903.04761). Our formula extends it to
 any number of inner vertices.
 
 **How good is the bound?** The best value of the formula over all k and a_i equals c(n) for
-every n from 5 to 11. The formula also equals the exact number of minimal cuts for all 120
-graphs of the family with 5 ≤ n ≤ 14, and for the three series above up to n = 22. For n = 12 to 14 the bound gives c(12) ≥ 83, c(13) ≥ 112 and
-c(14) ≥ 164. We do not know whether equality continues. If the Gaspers–Mackenzie lower bound
-carries over from minimal separators to minimal cuts, it cannot continue for all n, because
-that bound grows slightly faster than 3^(n/3).
+every n from 5 to 11. For n = 12 to 14 it gives c(12) ≥ 83, c(13) ≥ 112 and c(14) ≥ 164. We do
+not know whether equality continues. If the Gaspers–Mackenzie lower bound carries over from
+minimal separators to minimal cuts, it cannot continue for all n, because that bound grows
+slightly faster than 3^(n/3).
 
 The leading terms 3^k, 4·3^(k−1) and 2·3^k are the Moon–Moser numbers, the largest number of
 maximal cliques in a graph on 3k, 3k + 1 and 3k + 2 vertices.
@@ -162,7 +178,8 @@ k = 9, are ours.
 | The same values of c(n) and g(k) for n ≤ 11 with `bydefinition.cpp`, which tests every proper subset directly from the definitions and does not use the characterisation. For n = 10 and n = 11 the two programs agree on each of the ten parts: same number of graphs, same c, same g | recomputed |
 | sep(n) (section 4) and the uniqueness of the best graph (section 2): `cuts150.cpp` only. The second program does not record them | recomputed, one program |
 | c(n) for n ≤ 7 with a third program over an independent list of graphs (the networkx graph atlas) | recomputed |
-| The lower bound: proof above. `family.py` compares the formula with the exact count on all 120 graphs of the family with 5 ≤ n ≤ 14 and on the three series up to n = 22 | recomputed |
+| The count for the family: proof above. `family.py` compares the formula with direct enumeration on all 120 graphs of the family with 5 ≤ n ≤ 14 and on the three series up to n = 22; `classify.py` confirms the description of the minimal cuts, set by set, on every graph of the family with at most 16 vertices | recomputed |
+| The graph6 codes in section 2: decoded and recounted by `classify.py` (5, 9, 14, 20, 28, 39, 55) | recomputed |
 
 ## Reproduce it
 
@@ -188,6 +205,7 @@ to 12,005,168 and 1,018,997,864.
 For the family of section 3:
 
     python family.py ./cuts150 14
+    python classify.py 16
 
 The output of every run is in [results/](results/).
 
@@ -204,6 +222,8 @@ If any of this is already in the literature, tell us and we will add the referen
 
 ## Changes
 
+- Version 3: the formula of section 3 is now proved to be the exact number of minimal cuts of
+  the family, not only a lower bound; graph6 codes added to the paper.
 - Version 2: n = 11, checked by both programs over all 1,018,997,864 graphs; the family of
   section 2 and the bound of section 3; the count 3^m + 5m + 1 for Seymour's graph and the
   comparison with it; the known count 2^k − 2 for prisms is credited; the two-endpoint search
