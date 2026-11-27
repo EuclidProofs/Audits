@@ -1,0 +1,5 @@
+melon m=2 n=8 cuts=20 seps=20  3^m=9  3^m+5m+1=20  ours=18
+melon m=3 n=11 cuts=43 seps=43  3^m=27  3^m+5m+1=43  ours=55
+melon m=4 n=14 cuts=102 seps=102  3^m=81  3^m+5m+1=102  ours=164
+melon m=5 n=17 cuts=269 seps=269  3^m=243  3^m+5m+1=269  ours=489
+melon m=6 n=20 cuts=760 seps=760  3^m=729  3^m+5m+1=760  ours=1462

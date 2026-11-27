@@ -1,0 +1,420 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\sep}{\operatorname{sep}}
+\tikzset{v/.style={circle,fill=black,inner sep=1.6pt}, e/.style={line width=0.5pt}}
+
+\title[Minimal vertex cuts: small values and a lower bound]{Exact small values and a lower bound\\ for the number of minimal vertex cuts}
+\author{EUCLID Team}
+\address{EUCLID, \url{https://github.com/EuclidProofs}}
+\date{27 November 2026. Version 2.}
+\subjclass[2020]{05C35, 05C40, 05C30}
+\keywords{minimal vertex cut, minimal separator, extremal graph theory, Erd\H{o}s problem 150}
+
+\begin{document}
+
+\begin{abstract}
+Let $c(n)$ be the maximum number of inclusion-minimal vertex cuts of a graph on $n$ vertices.
+Erd\H{o}s and Ne\v{s}et\v{r}il asked for the growth of $c(n)$, and Erd\H{o}s suggested that perhaps
+$c(3m+2)=3^m$. By exhaustive search we determine $c(n)$ for all $n\le 11$, namely
+$c(3),\dots,c(11)=1,2,5,9,14,20,28,39,55$, and we show that for $5\le n\le 11$ the extremal
+graph is unique and consists of two cliques on $k$ vertices joined by $k$ disjoint paths. Counting
+the minimal cuts of these graphs gives a lower bound for every $n$; in particular
+$c(3m+2)\ge 2\cdot 3^m+m-2$ for all $m\ge 1$, asymptotically twice the number of minimal cuts of the
+graph behind the suggested value.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+All graphs are finite, simple and undirected. A set $S\subseteq V(G)$ is a \emph{minimal cut} of
+$G$ if $G-S$ is disconnected and $G-S'$ is connected for every proper subset $S'\subsetneq S$.
+Let $c(n)$ denote the maximum number of minimal cuts of a graph on $n$ vertices.
+
+In \cite{Er88}, Erd\H{o}s reports that Seymour observed $c(3m+2)\ge 3^m$, by taking $m$ internally
+disjoint paths of length $4$ between two vertices, and writes that perhaps $c(3m+2)=3^m$; he adds
+that he and Ne\v{s}et\v{r}il could not prove that $c(n)^{1/n}$ tends to a limit less than $2$. This
+is Problem~150 in Bloom's collection \cite{Bloom}. Brada\v{c} \cite{Br24} showed that the limit
+$\alpha=\lim c(n)^{1/n}$ exists and that $\alpha\le 2^{H(1/3)}<1.89$; that $\alpha<2$ also follows
+from earlier work of Fomin, Kratsch, Todinca and Villanger \cite{FKTV08} on minimal separators. The
+bounds currently quoted for $\alpha$ are $1.4457\le\alpha\le(1+\sqrt5)/2$, due to Gaspers and
+Mackenzie \cite{GaMa18} and to Fomin and Villanger \cite{FoVi12}; see Remark~\ref{rem:transfer}
+for a caveat on the lower bound.
+
+The equality $c(3m+2)=3^m$ already fails for $m=1$, since the $5$-cycle has five minimal cuts.
+This was pointed out recently in \cite{Olson}. In fact Seymour's graph itself has $3^m+5m+1$
+minimal cuts when $m\ge 2$ (Remark~\ref{rem:melon}), so the equality fails for every $m$ for
+elementary reasons, and the question of interest is the true size of $c(n)$. Our contribution is
+the following.
+
+\begin{theorem}[computer-assisted]\label{thm:exact}
+The values of $c(n)$ for $3\le n\le 11$ are
+\[
+\begin{array}{c|ccccccccc}
+n & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11\\ \hline
+c(n) & 1 & 2 & 5 & 9 & 14 & 20 & 28 & 39 & 55
+\end{array}
+\]
+For $5\le n\le 11$ the graph attaining $c(n)$ is unique up to isomorphism. It is the cycle $C_n$
+for $5\le n\le 8$, and for $n=9,10,11$ it is the graph $P(3;1,1,1)$, $P(3;1,1,2)$, $P(4;0,1,1,1)$
+of Definition~\ref{def:prism}, respectively.
+\end{theorem}
+
+The graphs $P(k;a_1,\dots,a_k)$ are prisms over a $k$-clique with subdivided rungs; cycles are the
+case $k=2$. Such graphs are known as examples with many minimal separators: the prism over a $k$-clique
+with unsubdivided rungs has $2^k-2$ of them \cite{CPPT}, and subdivided versions appear in
+\cite{CTTV}. Theorem~\ref{thm:lower} below extends the count $2^k-2$ to subdivided rungs. Counting their minimal cuts gives a bound valid for all $n$.
+
+\begin{theorem}\label{thm:lower}
+Let $k\ge 2$ and $a_1,\dots,a_k\ge 0$. The graph $P(k;a_1,\dots,a_k)$, which has
+$n=2k+\sum_i a_i$ vertices, has at least
+\[
+\prod_{i=1}^{k}(a_i+2)\;-\;2\;+\;\sum_{i=1}^{k}\binom{a_i+1}{2}
+\]
+minimal cuts.
+\end{theorem}
+
+\begin{corollary}\label{cor:bounds}
+For every $k\ge 2$,
+\[
+c(3k)\ge 3^k+k-2,\qquad c(3k+1)\ge 4\cdot 3^{k-1}+k,
+\]
+and for every $m\ge 1$,
+\[
+c(3m+2)\ge 2\cdot 3^{m}+m-2 .
+\]
+\end{corollary}
+
+For $n=3m+2$ and $m\ge 3$ this exceeds the count $3^m+5m+1$ of Seymour's graph, and is
+asymptotically twice as large; for $m=2$ Seymour's graph is the $8$-cycle, which attains $c(8)=20$.
+In general the bounds are asymptotically twice (for $n\equiv 1,2 \bmod 3$) or $9/4$ times (for $n\equiv 0 \bmod 3$) what
+internally disjoint paths between two vertices give.
+
+The bound of Theorem~\ref{thm:lower}, maximised over $k$ and the $a_i$, equals $c(n)$ for every
+$5\le n\le 11$. The leading terms $3^k$, $4\cdot 3^{k-1}$ and $2\cdot 3^k$ in
+Corollary~\ref{cor:bounds} are the Moon--Moser numbers \cite{MoMo65}, the maximum number of
+maximal cliques of a graph on $3k$, $3k+1$ and $3k+2$ vertices.
+
+We also record two by-products of the search. Let $\sep(n)$ be the maximum number of minimal
+separators of a graph on $n$ vertices, where $S$ is a minimal separator if it is a minimal
+$(u,v)$-separator for some pair of vertices $u,v$. Let $g(k)$ be the maximum number of minimal
+$(u,v)$-separators over all graphs with $k+2$ vertices and all pairs $u,v$.
+
+\begin{theorem}[computer-assisted]\label{thm:sep}
+We have $\sep(n)=c(n)$ for all $n\le 11$, and
+$g(1),\dots,g(9)=1,2,3,4,6,9,12,18,27$.
+\end{theorem}
+
+The values of $g(k)$ are the largest products of positive integers with sum $k$, which is what
+internally disjoint paths between $u$ and $v$ give. Brada\v{c} \cite{Br24} reports that a search of
+all graphs on at most $10$ vertices found no graph with $g(k)^{1/k}>3^{1/3}$; Theorem~\ref{thm:sep}
+agrees with this, gives the exact values, and adds the case of $11$ vertices.
+
+\section{Minimal cuts and full components}
+
+For $S\subseteq V(G)$, a component $C$ of $G-S$ is \emph{full} if every vertex of $S$ has a
+neighbour in $C$.
+
+\begin{lemma}\label{lem:full}
+A set $S\subseteq V(G)$ is a minimal cut of $G$ if and only if $G-S$ has at least two components
+and all of them are full.
+\end{lemma}
+
+\begin{proof}
+Suppose $G-S$ has components $C_1,\dots,C_r$ with $r\ge 2$, all full, and let $S'\subsetneq S$.
+Pick $s\in S\setminus S'$. Since $s$ has a neighbour in every $C_i$, the set
+$C_1\cup\dots\cup C_r\cup\{s\}$ is connected in $G-S'$, and every other vertex of $S\setminus S'$
+has a neighbour in $C_1$. Hence $G-S'$ is connected and $S$ is a minimal cut.
+
+Conversely, let $S$ be a minimal cut. Then $G-S$ has at least two components. If some component
+$C$ were not full, there would be $s\in S$ with no neighbour in $C$. Then $C$ is still a component
+of $G-(S\setminus\{s\})$, and this graph has a vertex outside $C$, namely $s$. So
+$G-(S\setminus\{s\})$ is disconnected, contradicting minimality.
+\end{proof}
+
+With this definition the empty set is a minimal cut of every disconnected graph; this affects
+$c(n)$ only for $n\le 2$.
+
+A set $S$ is a minimal $(u,v)$-separator if and only if $u$ and $v$ lie in two different full
+components of $G-S$. Thus every minimal cut is a minimal separator, and a minimal separator $S$
+is a minimal cut exactly when $G-S$ has no component that fails to be full. In particular
+$c(n)\le\sep(n)$.
+
+\section{Subdivided prisms and the lower bound}
+
+\begin{definition}\label{def:prism}
+Let $k\ge 2$ and $a_1,\dots,a_k\ge 0$. The graph $P(k;a_1,\dots,a_k)$ consists of two disjoint
+cliques $L=\{\ell_1,\dots,\ell_k\}$ and $R=\{r_1,\dots,r_k\}$ together with, for each $i$, a path
+$Q_i$ from $\ell_i$ to $r_i$ with $a_i$ internal vertices, the paths being pairwise disjoint.
+If $a_i=0$ then $Q_i$ is the edge $\ell_i r_i$.
+\end{definition}
+
+For $k=2$ the graph $P(2;a_1,a_2)$ is the cycle of length $a_1+a_2+4$. Figure~\ref{fig:extremal}
+shows the three graphs of Theorem~\ref{thm:exact} that are not cycles.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.82]
+% P(3;1,1,1)
+\begin{scope}
+\foreach \i/\y in {1/1.2,2/0,3/-1.2}{\node[v] (l\i) at (0,\y) {}; \node[v] (r\i) at (2.4,\y) {}; \node[v] (m\i) at (1.2,\y) {};
+  \draw[e] (l\i)--(m\i)--(r\i);}
+\draw[e] (l1)--(l2)--(l3); \draw[e] (l1) to[bend right=38] (l3);
+\draw[e] (r1)--(r2)--(r3); \draw[e] (r1) to[bend left=38] (r3);
+\node at (1.2,-2.1) {\small $P(3;1,1,1)$, $n=9$};
+\end{scope}
+% P(3;1,1,2)
+\begin{scope}[xshift=4.6cm]
+\foreach \i/\y in {1/1.2,2/0,3/-1.2}{\node[v] (l\i) at (0,\y) {}; \node[v] (r\i) at (2.7,\y) {};}
+\node[v] (m1) at (1.35,1.2) {}; \node[v] (m2) at (1.35,0) {}; \node[v] (m3) at (0.9,-1.2) {}; \node[v] (m4) at (1.8,-1.2) {};
+\draw[e] (l1)--(m1)--(r1); \draw[e] (l2)--(m2)--(r2); \draw[e] (l3)--(m3)--(m4)--(r3);
+\draw[e] (l1)--(l2)--(l3); \draw[e] (l1) to[bend right=38] (l3);
+\draw[e] (r1)--(r2)--(r3); \draw[e] (r1) to[bend left=38] (r3);
+\node at (1.35,-2.1) {\small $P(3;1,1,2)$, $n=10$};
+\end{scope}
+% P(4;0,1,1,1)
+\begin{scope}[xshift=9.6cm]
+\foreach \i/\y in {1/1.5,2/0.5,3/-0.5,4/-1.5}{\node[v] (l\i) at (0,\y) {}; \node[v] (r\i) at (2.4,\y) {};}
+\foreach \i/\y in {2/0.5,3/-0.5,4/-1.5}{\node[v] (m\i) at (1.2,\y) {}; \draw[e] (l\i)--(m\i)--(r\i);}
+\draw[e] (l1)--(r1);
+\draw[e] (l1)--(l2)--(l3)--(l4); \draw[e] (l1) to[bend right=32] (l3); \draw[e] (l2) to[bend right=32] (l4); \draw[e] (l1) to[bend right=48] (l4);
+\draw[e] (r1)--(r2)--(r3)--(r4); \draw[e] (r1) to[bend left=32] (r3); \draw[e] (r2) to[bend left=32] (r4); \draw[e] (r1) to[bend left=48] (r4);
+\node at (1.2,-2.4) {\small $P(4;0,1,1,1)$, $n=11$};
+\end{scope}
+\end{tikzpicture}
+\caption{The unique graphs with $c(n)$ minimal cuts for $n=9,10,11$. They have $28$, $39$ and $55$
+minimal cuts; the cycles $C_9$, $C_{10}$, $C_{11}$ have $27$, $35$ and $44$.}
+\label{fig:extremal}
+\end{figure}
+
+\begin{proof}[Proof of Theorem~\ref{thm:lower}]
+Write $G=P(k;a_1,\dots,a_k)$. By Lemma~\ref{lem:full} it is enough to exhibit sets $S$ such that
+$G-S$ has exactly two components, both full.
+
+\emph{Transversals.} Choose one vertex $t_i$ on each path $Q_i$, endpoints allowed, such that
+not all $t_i$ lie in $L$ and not all lie in $R$, and let $S=\{t_1,\dots,t_k\}$. Removing $t_i$
+splits $Q_i$ into a part $X_i$ on the side of $\ell_i$ and a part $Y_i$ on the side of $r_i$, either
+of which may be empty. Let $X=\bigcup_i X_i$ and $Y=\bigcup_i Y_i$. The set $X$ is non-empty
+because some $t_i\notin L$, and it is connected because every non-empty $X_i$ contains $\ell_i$
+and $L$ is a clique. The same holds for $Y$. There is no edge between $X$ and $Y$, so $G-S$ has
+exactly the components $X$ and $Y$. Each $t_i$ has a neighbour in both. If $t_i$ is an internal
+vertex of $Q_i$, its two neighbours on $Q_i$ lie in $X$ and in $Y$. If $t_i=\ell_i$, its neighbour
+on $Q_i$ lies in $Y$, and $X$ contains some $\ell_j$, which is adjacent to $\ell_i$. The case
+$t_i=r_i$ is symmetric. There are $\prod_i(a_i+2)-2$ transversals.
+
+\emph{Runs.} Let $I$ be a non-empty set of consecutive internal vertices of some path $Q_i$, and
+let $S$ consist of the two vertices of $Q_i$ adjacent to $I$. Then $I$ is a component of $G-S$.
+The remaining vertices of $G-S$ form a connected set: the paths $Q_j$ with $j\ne i$ together with
+the clique edges connect everything outside $Q_i$, and what is left of $Q_i$ is attached to
+$\ell_i$ or to $r_i$ when these are not in $S$. Both vertices of $S$ have a neighbour in $I$ and a
+neighbour outside $I$. A path with $a_i$ internal vertices contains $\binom{a_i+1}{2}$ such runs,
+and different runs give different sets $S$.
+
+A transversal meets every path in exactly one vertex, while a set coming from a run meets one
+path in two vertices and no other path. Since $k\ge 2$, the two kinds are disjoint, and the total
+is as claimed.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:bounds}]
+Apply Theorem~\ref{thm:lower} to $P(k;1,\dots,1)$ on $3k$ vertices, which gives $3^k-2+k$; to
+$P(k;1,\dots,1,2)$ on $3k+1$ vertices, which gives $4\cdot 3^{k-1}-2+(k-1)+3$; and to
+$P(m+1;0,1,\dots,1)$ on $3m+2$ vertices, which gives $2\cdot 3^{m}-2+m$. For $m=1$ the last graph
+is the $5$-cycle.
+\end{proof}
+
+\begin{remark}\label{rem:melon}
+Let $M_m$ be Seymour's graph: two vertices $a,b$ joined by $m\ge 2$ internally disjoint paths
+$a,x,y,z,b$. Besides the $3^m$ sets with one internal vertex from each path, every pair of
+non-adjacent vertices on one path is a minimal cut: the vertices strictly between them form one
+component, the rest of the graph is connected, and both vertices of the pair have a neighbour on
+each side; for the pair $\{a,b\}$ there are $m$ components, all full. Each path contributes the
+five pairs $\{a,y\},\{a,z\},\{x,z\},\{x,b\},\{y,b\}$, and $\{a,b\}$ is common to all. So $M_m$ has at
+least $3^m+5m+1$ minimal cuts, and direct enumeration gives exactly this number for
+$2\le m\le 6$. For $m=2$ this is the $8$-cycle with $20$ minimal cuts.
+\end{remark}
+
+\begin{remark}
+For all $120$ graphs $P(k;a_1,\dots,a_k)$ with $5\le n\le 14$ vertices, and for the three series of
+Corollary~\ref{cor:bounds} up to $n=22$, direct enumeration shows that the bound of
+Theorem~\ref{thm:lower} is the exact number of minimal cuts. We have not tried to prove this in
+general. Table~\ref{tab:bounds} lists the resulting lower bounds for $12\le n\le 17$.
+\end{remark}
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}l@{\hspace{6pt}}c@{\hspace{6pt}}c@{\hspace{6pt}}c@{\hspace{6pt}}c@{\hspace{6pt}}c@{\hspace{6pt}}c@{}}
+\toprule
+$n$ & 12 & 13 & 14 & 15 & 16 & 17\\
+\midrule
+lower bound for $c(n)$ & 83 & 112 & 164 & 246 & 329 & 489\\
+graph & $P(4;1^4)$ & $P(4;1^3,2)$ & $P(5;0,1^4)$ & $P(5;1^5)$ & $P(5;1^4,2)$ & $P(6;0,1^5)$\\
+Seymour's graph & & & 102 & & & 269\\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{Lower bounds from Theorem~\ref{thm:lower}. Here $1^j$ stands for $j$ paths with one
+internal vertex. The last row is the number $3^m+5m+1$ of minimal cuts of Seymour's graph on
+$n=3m+2$ vertices.}
+\label{tab:bounds}
+\end{table}
+
+\subsection*{Comparison with Seymour's graph}
+Table~\ref{tab:seymour} compares, for $n=3m+2$, the number of minimal cuts of Seymour's graph $M_m$
+with that of $P(m+1;0,1,\dots,1)$. All entries are exact counts obtained by enumeration. The
+subdivided prism has more minimal cuts for every $m\ge 3$, and the ratio
+$(2\cdot 3^m+m-2)/(3^m+5m+1)$ increases to $2$. For $m=2$ the graph $M_2$ is the $8$-cycle, which is
+the extremal graph on $8$ vertices.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$m$ & $n$ & $M_m$ & $P(m+1;0,1^m)$ & ratio\\
+\midrule
+2 & 8 & 20 & 18 & 0.90\\
+3 & 11 & 43 & 55 & 1.28\\
+4 & 14 & 102 & 164 & 1.61\\
+5 & 17 & 269 & 489 & 1.82\\
+6 & 20 & 760 & 1462 & 1.92\\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{Minimal cuts of Seymour's graph and of the subdivided prism on $n=3m+2$ vertices.}
+\label{tab:seymour}
+\end{table}
+
+Three statements should be kept apart. For $n\le 11$ the subdivided prisms are optimal among all
+graphs (Theorem~\ref{thm:exact}). For $n\ge 12$ they give the largest number of minimal cuts we
+know of for graphs of moderate size, but we have no upper bound to match. And they do not change
+the exponential growth rate: in both families the number of minimal cuts grows like $3^{n/3}$,
+and the two differ by a constant factor only. The construction of \cite{GaMa18} has a larger growth rate for minimal separators and
+so overtakes both for large $n$, subject to Remark~\ref{rem:transfer}; the smallest graph in the
+preprint version of that construction has $146$ vertices.
+
+\section{The exhaustive search}\label{sec:search}
+
+\subsection*{Method} For each $n$ we generated every graph on $n$ vertices up to isomorphism and,
+for each graph and each of the $2^n$ vertex subsets $S$, computed the components of $G-S$ and
+which of them are full. By Lemma~\ref{lem:full} this decides whether $S$ is a minimal cut, a
+minimal separator, or a minimal $(u,v)$-separator for a given pair. For $n\le 9$ the graphs were
+generated by adding one vertex at a time and keeping one graph per canonical form; for $n=10$ and
+$n=11$ they were generated with \texttt{geng} from \texttt{nauty} \cite{McKP14}, split into ten
+parts. The numbers of graphs obtained are the known ones:
+$4$, $11$, $34$, $156$, $1044$, $12346$, $274668$, $12005168$ and $1018997864$ for $n=3,\dots,11$.
+
+\subsection*{Independent checks} A second program decides minimality directly from the
+definitions, by testing every proper subset, and does not use Lemma~\ref{lem:full}. A third
+program, for $n\le 7$, runs over a separately published list of graphs. All programs agree
+wherever they have been run.
+
+\subsection*{Results} Table~\ref{tab:values} gives the values found. Uniqueness of the extremal
+graph for $5\le n\le 11$ is read off from the search, which records the number of graphs attaining
+the maximum.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}rrrrrl@{}}
+\toprule
+$n$ & $c(n)$ & $\sep(n)$ & $\binom n2-n$ & $g(n-2)$ & extremal graph for $c(n)$\\
+\midrule
+3 & 1 & 1 & 0 & 1 & not unique\\
+4 & 2 & 2 & 2 & 2 & not unique\\
+5 & 5 & 5 & 5 & 3 & $C_5=P(2;0,1)$\\
+6 & 9 & 9 & 9 & 4 & $C_6=P(2;0,2)$\\
+7 & 14 & 14 & 14 & 6 & $C_7=P(2;0,3)$\\
+8 & 20 & 20 & 20 & 9 & $C_8=P(2;0,4)$\\
+9 & 28 & 28 & 27 & 12 & $P(3;1,1,1)$\\
+10 & 39 & 39 & 35 & 18 & $P(3;1,1,2)$\\
+11 & 55 & 55 & 44 & 27 & $P(4;0,1,1,1)$\\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{Results of the exhaustive search. The column $\binom n2-n=n(n-3)/2$ is the number of
+minimal cuts of the cycle $C_n$.}
+\label{tab:values}
+\end{table}
+
+\subsection*{Verification status}\label{sec:status}
+The values of $c(n)$ and $g(k)$ have been obtained by both programs over all graphs for every
+$n\le 11$. For $n=10$ and $n=11$ the two programs agree on each of the ten parts of the computation
+separately, in the number of graphs, in the largest number of minimal cuts and in the largest
+number of minimal $(u,v)$-separators. The values of $\sep(n)$ and the uniqueness of the extremal
+graphs are computed by the first program only; the second program does not record them.
+
+\section{Remarks and questions}
+
+\begin{remark}\label{rem:transfer}
+The lower bound $\alpha\ge 1.4457$ of \cite{GaMa18} is proved for the number of minimal
+separators. A minimal separator is a minimal cut only if every component of its complement is
+full, so a bound for $\sep(n)$ does not by itself give a bound for $c(n)$. The two quantities
+coincide for $n\le 11$ by Theorem~\ref{thm:sep}. We have not checked whether the separators
+counted in \cite{GaMa18} are minimal cuts.
+\end{remark}
+
+\begin{question}
+Is $\sep(n)=c(n)$ for all $n$?
+\end{question}
+
+\begin{question}
+For which $n\ge 12$ is $c(n)$ equal to the maximum of the bound of Theorem~\ref{thm:lower} over all
+$k$ and $a_1,\dots,a_k$ with $2k+\sum_i a_i=n$? If $\alpha>3^{1/3}$, equality must fail for large
+$n$, and it would be interesting to know the first $n$ at which it does.
+\end{question}
+
+\begin{question}
+What is the least $k$ with $g(k)$ larger than the maximum product of positive integers with sum
+$k$? By Theorem~\ref{thm:sep} and \cite{Br24} it is at least $10$.
+\end{question}
+
+\section*{Data and code}
+The programs, the output of every run and a description of how to repeat the computation are
+available at \url{https://github.com/EuclidProofs/Audits/tree/main/02-erdos-150}. On a
+ten-core laptop the search for $n=11$ takes under an hour with the first program and about two
+hours with the second.
+
+\section*{Statement on the use of AI}
+This note was prepared with substantial assistance from an AI system (Claude, Anthropic), which
+wrote the search programs, identified the family of Section~3 from the output of the search, and
+drafted the proofs and the text. The exhaustive runs for $n=10$ and $n=11$ were carried out by
+the authors, who take responsibility for the content.
+
+\section*{Acknowledgements}
+The observation that the $5$-cycle refutes $c(5)=3$ is due to \cite{Olson}. We found no earlier
+record of the values in Theorem~\ref{thm:exact}, of the count in Theorem~\ref{thm:lower} for
+subdivided rungs, or of the bounds in Corollary~\ref{cor:bounds}, and would be grateful to hear of
+one.
+
+\begin{thebibliography}{99}
+\bibitem{Bloom} T.~F. Bloom, \emph{Erd\H{o}s Problem \#150}, \url{https://www.erdosproblems.com/150}.
+\bibitem{Br24} D.~Brada\v{c}, \emph{On a question of Erd\H{o}s and Ne\v{s}et\v{r}il about minimal cuts in a graph}, arXiv:2409.02974, 2024.
+\bibitem{CPPT} M.~Chudnovsky, M.~Pilipczuk, M.~Pilipczuk and S.~Thomass\'e, \emph{On the maximum weight independent set problem in graphs without induced cycles of length at least five}, arXiv:1903.04761, 2019.
+\bibitem{CTTV} M.~Chudnovsky, S.~Thomass\'e, N.~Trotignon and K.~Vu\v{s}kovi\'c, \emph{Maximum independent sets in (pyramid, even hole)-free graphs}, arXiv:1912.11246, 2019.
+\bibitem{Er88} P.~Erd\H{o}s, \emph{Problems and results in combinatorial analysis and graph theory}, Discrete Math. \textbf{72} (1988), 81--92.
+\bibitem{FKTV08} F.~V. Fomin, D.~Kratsch, I.~Todinca and Y.~Villanger, \emph{Exact algorithms for treewidth and minimum fill-in}, SIAM J. Comput. (2008), 1058--1079.
+\bibitem{FoVi12} F.~V. Fomin and Y.~Villanger, \emph{Treewidth computation and extremal combinatorics}, Combinatorica (2012), 289--308.
+\bibitem{GaMa18} S.~Gaspers and S.~Mackenzie, \emph{On the number of minimal separators in graphs}, J. Graph Theory \textbf{87} (2018), 653--659.
+\bibitem{McKP14} B.~D. McKay and A.~Piperno, \emph{Practical graph isomorphism, II}, J. Symbolic Comput. \textbf{60} (2014), 94--112.
+\bibitem{MoMo65} J.~W. Moon and L.~Moser, \emph{On cliques in graphs}, Israel J. Math. \textbf{3} (1965), 23--28.
+\bibitem{Olson} GitHub user \texttt{coreyolson}, issue 8272 in the \texttt{formal-conjectures} repository, November 2026, \url{https://github.com/google-deepmind/formal-conjectures/issues/8272}.
+\end{thebibliography}
+
+\end{document}

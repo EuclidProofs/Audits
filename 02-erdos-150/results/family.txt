@@ -1,0 +1,26 @@
+n=5: best in family = 5  P(2; 0, 1)  bound = 5   exhaustive maximum 5
+n=6: best in family = 9  P(2; 0, 2)  bound = 9   exhaustive maximum 9
+n=7: best in family = 14  P(2; 0, 3)  bound = 14   exhaustive maximum 14
+n=8: best in family = 20  P(2; 0, 4)  bound = 20   exhaustive maximum 20
+n=9: best in family = 28  P(3; 1, 1, 1)  bound = 28   exhaustive maximum 28
+n=10: best in family = 39  P(3; 1, 1, 2)  bound = 39   exhaustive maximum 39
+n=11: best in family = 55  P(4; 0, 1, 1, 1)  bound = 55   exhaustive maximum 55
+n=12: best in family = 83  P(4; 1, 1, 1, 1)  bound = 83
+n=13: best in family = 112  P(4; 1, 1, 1, 2)  bound = 112
+n=14: best in family = 164  P(5; 0, 1, 1, 1, 1)  bound = 164
+family members checked: 120; bound <= count for all; bound = count for 120
+series n=3k, k=3, n=9: count = 28, bound = 28
+series n=3k-1, k=3, n=8: count = 18, bound = 18
+series n=3k+1, k=3, n=10: count = 39, bound = 39
+series n=3k, k=4, n=12: count = 83, bound = 83
+series n=3k-1, k=4, n=11: count = 55, bound = 55
+series n=3k+1, k=4, n=13: count = 112, bound = 112
+series n=3k, k=5, n=15: count = 246, bound = 246
+series n=3k-1, k=5, n=14: count = 164, bound = 164
+series n=3k+1, k=5, n=16: count = 329, bound = 329
+series n=3k, k=6, n=18: count = 733, bound = 733
+series n=3k-1, k=6, n=17: count = 489, bound = 489
+series n=3k+1, k=6, n=19: count = 978, bound = 978
+series n=3k, k=7, n=21: count = 2192, bound = 2192
+series n=3k-1, k=7, n=20: count = 1462, bound = 1462
+series n=3k+1, k=7, n=22: count = 2923, bound = 2923

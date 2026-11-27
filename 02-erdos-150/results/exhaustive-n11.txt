@@ -1,0 +1,10 @@
+n=11 graphs=101814019 c=47 ties=3 cgraph=J?`DA_woph? sep=47 sepgraph=J?`DA_woph? g=25 ggraph=J?AEB?wLES? u=3 v=6
+n=11 graphs=102514287 c=48 ties=1 cgraph=J?`bC`SgqX? sep=48 sepgraph=J?`bC`SgqX? g=27 ggraph=J?`D@bADOq_ u=3 v=8
+n=11 graphs=99865492 c=53 ties=1 cgraph=J?BDA_gR@c? sep=53 sepgraph=J?BDA_gR@c? g=27 ggraph=J?BDA_or@p? u=5 v=8
+n=11 graphs=113262398 c=49 ties=1 cgraph=J?`@fBOI`K_ sep=49 sepgraph=J?`@fBOI`K_ g=27 ggraph=J?BD?pPb`b? u=0 v=3
+n=11 graphs=104204077 c=46 ties=2 cgraph=J?AFE`gM?w_ sep=47 sepgraph=J?AFE`gM?w_ g=24 ggraph=J?B@dR_VDB? u=9 v=10
+n=11 graphs=100726901 c=55 ties=1 cgraph=J?b@dHQEki? sep=55 sepgraph=J?b@dHQEki? g=27 ggraph=J?ABA_geAK? u=6 v=9
+n=11 graphs=98355389 c=51 ties=1 cgraph=J?`@E_wopX? sep=51 sepgraph=J?`@E_wopX? g=27 ggraph=J??E@_KiAg? u=9 v=10
+n=11 graphs=90540887 c=50 ties=1 cgraph=J?`aeIgeIY? sep=50 sepgraph=J?`aeIgeIY? g=24 ggraph=J?`DB`gfBB? u=9 v=10
+n=11 graphs=101607033 c=53 ties=1 cgraph=J?`DCdoYKM? sep=53 sepgraph=J?`DCdoYKM? g=27 ggraph=J?B@cXadPT? u=0 v=2
+n=11 graphs=106107381 c=51 ties=1 cgraph=J?ABE_kqPh? sep=52 sepgraph=J?ABE_kqPh? g=24 ggraph=J?ABE_kqPh? u=7 v=8

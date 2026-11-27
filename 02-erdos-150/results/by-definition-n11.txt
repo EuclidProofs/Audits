@@ -1,0 +1,10 @@
+n=11 graphs=101814019  by definition: c=47  g=25
+n=11 graphs=102514287  by definition: c=48  g=27
+n=11 graphs=99865492  by definition: c=53  g=27
+n=11 graphs=113262398  by definition: c=49  g=27
+n=11 graphs=104204077  by definition: c=46  g=24
+n=11 graphs=100726901  by definition: c=55  g=27
+n=11 graphs=98355389  by definition: c=51  g=27
+n=11 graphs=90540887  by definition: c=50  g=24
+n=11 graphs=101607033  by definition: c=53  g=27
+n=11 graphs=106107381  by definition: c=51  g=24

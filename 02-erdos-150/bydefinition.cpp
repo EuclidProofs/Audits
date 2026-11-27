@@ -3,7 +3,7 @@
 //      (G-T "disconnected" = at least two components; the empty graph and one vertex are connected.)
 //   g: T (avoiding u,v) is a minimal (u,v)-separator if u,v are in different components of G-T and
 //      in the same component of G-S for every proper subset S of T.
-// Reads graph6 on stdin. Slower than cuts150.cpp; meant for n <= 9.
+// Reads graph6 on stdin. Slower than cuts150.cpp; works for n <= 12.
 #include <cstdio>
 #include <cstdint>
 #include <cstring>
@@ -22,7 +22,7 @@ int main() {
         graphs++;
         uint32_t full = (1u << n) - 1;
         // comp[T][v] = component (bitmask) of v in G-T, 0 if v in T
-        static uint32_t comp[1 << 10][10]; static bool disc[1 << 10];
+        static uint32_t comp[1 << 12][12]; static bool disc[1 << 12];
         for (uint32_t T = 0; T <= full; T++) {
             uint32_t rest = full & ~T, todo = rest; int k = 0;
             for (int v = 0; v < n; v++) comp[T][v] = 0;
