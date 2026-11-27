@@ -1,0 +1,42 @@
+Rebuilds run on 26 November 2026, macOS on Apple silicon, one machine.
+Lines are copied from the build output. Download and checkout progress lines are left out.
+
+=== B: star7js/erdos-lean at a8bbb56, Lean 4.36.0, mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+$ lake exe cache get && lake build
+Decompressed 9117 file(s)
+warning: Challenge.lean:61:8: declaration uses `sorry`
+warning: Challenge.lean:68:8: declaration uses `sorry`
+warning: Challenge.lean:75:8: declaration uses `sorry`
+warning: Challenge.lean:80:8: declaration uses `sorry`
+warning: Challenge.lean:98:8: declaration uses `sorry`
+info: Erdos/Erdos216.lean:723:0: 'Erdos216.exists_no_hole_of_seven_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos/Erdos216.lean:724:0: 'Erdos216.horton_not_forall' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Erdos/Erdos216Interior.lean:251:0: 'Erdos216.horton_cardSetInterior' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (18264 jobs).
+$ lake env lean EuclidAudit.lean      # import Solution, then #print axioms
+'Erdos216.erdos_216' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos216.cardSet_eq_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos216.cardSetInterior_eq_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== A: tester-lean/jsp-000198-horton-lean at 313363e, Lean 4.34.0, mathlib 5ed2965256430c3649e86755f9576b54eca72435
+$ lake exe cache get && lake build && lake env lean Prize/Audit.lean
+Decompressed 8908 file(s)
+Build completed successfully (8934 jobs).
+Prize.Horton.horton_no_empty_seven (N : ℕ) :
+  ∃ P, P.card = N ∧ Prize.Geometry.GeneralPosition ↑P ∧ ¬Prize.Geometry.HasEmptyKGon 7 P ∧ ∀ q ∈ P, ∃ x y, q = (↑x, ↑y)
+Prize.Horton.horton_no_empty_k_gon (N k : ℕ) (hk : 7 ≤ k) :
+  ∃ P, P.card = N ∧ Prize.Geometry.GeneralPosition ↑P ∧ ¬Prize.Geometry.HasEmptyKGon k P ∧ ∀ q ∈ P, ∃ x y, q = (↑x, ↑y)
+Prize.Horton.no_finite_threshold {k : ℕ} (hk : 7 ≤ k) (N : ℕ) : ¬Prize.Geometry.ForcesEmptyKGon N k
+'Prize.Horton.horton_no_empty_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prize.Horton.horton_no_empty_k_gon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prize.Horton.no_finite_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== C: IamMikeHelsel/lean-erdos-proofs at 7915ff4, Lean 4.35.0, mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679
+$ lake exe cache get && lake build Solution
+Decompressed 9031 file(s)
+Build completed successfully (9048 jobs).
+$ lake env lean EuclidAudit.lean      # import Solution, then #print axioms
+'Horton.erdos_216_ge_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horton.horton_euclidean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horton.cardSet'_eq_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horton.erdos_216'' depends on axioms: [propext, Classical.choice, Quot.sound]
