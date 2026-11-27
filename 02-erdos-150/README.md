@@ -40,7 +40,8 @@ and n = 10 the best graph is again unique, and it is not a cycle.
 | 9 | 28 | 27 | 12 | 2, 2, 2, 3, 3, 3, 3, 3, 3 | `H?qbCoq` |
 | 10 | 39 | 35 | 13 | 2, 2, 2, 2, 3, 3, 3, 3, 3, 3 | ``I?bB@`SIO`` |
 
-Both are planar and each contains two triangles. Their edges are
+Both are planar and have the same shape: two triangles joined by three vertex-disjoint paths, of
+lengths 2, 2, 2 for n = 9 and 2, 2, 3 for n = 10. Their edges are
 
     n = 9:   0-4 0-5 0-7 1-4 1-6 2-5 2-6 2-8 3-7 3-8 4-7 6-8
     n = 10:  0-4 0-5 1-5 1-6 1-8 2-6 2-7 2-9 3-7 3-8 4-9 5-8 7-9
